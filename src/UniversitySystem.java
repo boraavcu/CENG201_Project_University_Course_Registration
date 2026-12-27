@@ -1,12 +1,11 @@
-// Brings StudentList, RegistrationQueue, DropStack, and Merge Sort together in one system
+// Bora Avcu - 250444902
+// Central manager integrating StudentList, RegistrationQueue, DropStack, and GPA sorting
 public class UniversitySystem {
     private StudentList studentList;
     private RegistrationQueue registrationQueue;
     private DropStack dropStack;
-    // Keeps the latest status message so the Swing GUI log panel can show what just happened
-    private String lastActionMessage;
+    private String lastActionMessage; // latest status string shown in UniversityGUI log
 
-    // Initializes all three underlying data structures as empty
     public UniversitySystem() {
         this.studentList = new StudentList();
         this.registrationQueue = new RegistrationQueue();
@@ -14,7 +13,6 @@ public class UniversitySystem {
         this.lastActionMessage = "";
     }
 
-    // Wrapper methods to add data into each structure through the central system
     public void addStudent(Student student) {
         studentList.addStudent(student);
     }
@@ -27,8 +25,7 @@ public class UniversitySystem {
         dropStack.push(record);
     }
 
-    // Dequeues the next waiting request and checks if the student is registered before approving
-    // (Not: Once kuyruktan ilk istegi cekiyoruz, sonra StudentList icinde o ID gercekten var mi diye bakiyoruz)
+    // Dequeues the oldest request and verifies that the student ID exists in StudentList
     public void processRegistrationRequest() {
         RegistrationRequest req = registrationQueue.dequeue();
         if (req == null) {
@@ -47,8 +44,7 @@ public class UniversitySystem {
         System.out.println(lastActionMessage);
     }
 
-    // Undoes the most recent course drop by popping it from DropStack and putting it back in the queue
-    // (Not: Stack'ten son birakilan dersi alip yeni bir kayit istegi olarak kuyrugun sonuna ekliyoruz)
+    // Pops the latest dropped course from DropStack and re-adds it to RegistrationQueue
     public void undoLastDrop() {
         DropRecord lastDrop = dropStack.pop();
         if (lastDrop == null) {
@@ -68,14 +64,12 @@ public class UniversitySystem {
         System.out.println(lastActionMessage);
     }
 
-    // Runs Merge Sort on the student linked list and prints everyone from highest GPA to lowest
     public void sortAndPrintStudentsByGpa() {
         studentList.sortByGpa();
         System.out.println("Students Sorted by GPA (Highest to Lowest):");
         studentList.printList();
     }
 
-    // Prints a full snapshot of the student list, waiting queue, and drop stack to console
     public void printSystemState() {
         System.out.println("\n--- Current University System State ---");
         System.out.println("[Student List]");
@@ -88,7 +82,6 @@ public class UniversitySystem {
         dropStack.printStack();
     }
 
-    // Getters used by Main.java and UniversityGUI to access individual structures and last log text
     public StudentList getStudentList() {
         return studentList;
     }
@@ -105,7 +98,7 @@ public class UniversitySystem {
         return lastActionMessage;
     }
 
-    // Combines all three structures into one text block so the GUI can refresh its main view
+    // Builds combined state text for the main text panel in UniversityGUI
     public String formatSystemState() {
         StringBuilder sb = new StringBuilder();
         sb.append("[Student List - Total: ").append(studentList.getSize()).append("]\n");

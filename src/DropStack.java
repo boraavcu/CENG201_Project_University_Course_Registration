@@ -1,7 +1,7 @@
-// Singly linked list based stack for course drop history (LIFO: last dropped course stays on top)
+// Bora Avcu - 250444902
+// Linked-list based LIFO stack for course-drop records
 public class DropStack {
 
-    // Internal node class; each node keeps a DropRecord and links to the one below it
     private class Node {
         DropRecord data;
         Node next;
@@ -12,40 +12,37 @@ public class DropStack {
         }
     }
 
-    // Points to the latest drop record added to the stack
     private Node top;
 
     public DropStack() {
         this.top = null;
     }
 
-    // Adds a new drop record to the top in constant time O(1)
+    // Pushes a drop record onto the top of the stack in O(1)
     public void push(DropRecord record) {
         if (record == null) {
             return;
         }
 
-        // Link the new node to the current top, then move top up to the new node.
-        // Yeni dugum once eski top'a baglanir, sonra top yeni dugume kaydirilir.
+        // Link new node to current top first, then move top up
         Node newNode = new Node(record);
         newNode.next = top;
         top = newNode;
     }
 
-    // Removes and returns the latest drop record from the top (O(1))
+    // Removes and returns the most recent drop record in O(1)
     public DropRecord pop() {
         if (isEmpty()) {
             System.out.println("Drop stack is empty, nothing to pop.");
             return null;
         }
 
-        // Save top data before moving top to the next node below it
         DropRecord poppedRecord = top.data;
         top = top.next;
         return poppedRecord;
     }
 
-    // Lets us check the most recent drop without removing it from the stack
+    // Returns the top record without removing it - O(1)
     public DropRecord peek() {
         if (isEmpty()) {
             System.out.println("Drop stack is empty.");
@@ -54,12 +51,10 @@ public class DropStack {
         return top.data;
     }
 
-    // Quick helper to avoid writing "top == null" everywhere
     public boolean isEmpty() {
         return top == null;
     }
 
-    // Traverses from top to bottom and prints all drop records to console
     public void printStack() {
         if (isEmpty()) {
             System.out.println("Drop stack is empty.");
@@ -73,7 +68,7 @@ public class DropStack {
         }
     }
 
-    // Builds a single text block of the stack so UniversityGUI can display it
+    // Returns formatted stack text for UniversityGUI
     public String formatStack() {
         if (isEmpty()) {
             return "Drop stack is empty.\n";
