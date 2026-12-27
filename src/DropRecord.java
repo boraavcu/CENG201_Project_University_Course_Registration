@@ -1,10 +1,10 @@
-// Holds the details of a course drop action so we can keep track of it in DropStack
+// Bora Avcu - 250444902
+// Stores a dropped-course record managed in DropStack
 public class DropRecord {
     private int studentId;
     private String courseCode;
-    private long dropTime;
+    private long dropTime; // Unix timestamp in milliseconds
 
-    // Creates a new drop record with student id, dropped course, and timestamp
     public DropRecord(int studentId, String courseCode, long dropTime) {
         this.studentId = studentId;
         this.courseCode = courseCode;
@@ -23,7 +23,6 @@ public class DropRecord {
         return dropTime;
     }
 
-    // Readable single line format for console output and the Swing GUI
     @Override
     public String toString() {
         return "[Drop] Student: " + studentId + " - Course: " + courseCode + " (Time: " + dropTime + ")";

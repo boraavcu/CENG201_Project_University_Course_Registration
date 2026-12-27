@@ -1,4 +1,5 @@
-// Model class that holds basic academic details for a registered student
+// Bora Avcu - 250444902
+// Represents a registered student stored in StudentList
 public class Student {
     private int studentId;
     private String name;
@@ -6,7 +7,6 @@ public class Student {
     private double gpa;
     private int completedCredits;
 
-    // Creates a Student object with all required fields from Task 1
     public Student(int studentId, String name, String department, double gpa, int completedCredits) {
         this.studentId = studentId;
         this.name = name;
@@ -15,7 +15,6 @@ public class Student {
         this.completedCredits = completedCredits;
     }
 
-    // Standard getters and setters (unlike DropRecord/Request, a student's GPA or credits can change over time)
     public int getStudentId() {
         return studentId;
     }
@@ -44,7 +43,7 @@ public class Student {
         return gpa;
     }
 
-    // Simple guard so GPA stays within the valid 0.0 - 4.0 university scale
+    // Keep GPA within the 0.0 - 4.0 university scale
     public void setGpa(double gpa) {
         if (gpa >= 0.0 && gpa <= 4.0) {
             this.gpa = gpa;
@@ -55,14 +54,13 @@ public class Student {
         return completedCredits;
     }
 
-    // Prevents negative credit values from being assigned accidentally
+    // Do not allow negative completed credit counts
     public void setCompletedCredits(int completedCredits) {
         if (completedCredits >= 0) {
             this.completedCredits = completedCredits;
         }
     }
 
-    // Clean one-line summary used when printing StudentList in console or GUI
     @Override
     public String toString() {
         return "[" + studentId + "] " + name + " - " + department

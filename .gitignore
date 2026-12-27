@@ -1,8 +1,15 @@
 ### IntelliJ IDEA ###
+.idea/
+*.iml
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 .kotlin
+
+### Compiled Java & Temporary Files ###
+*.class
+audit/
+*.zip
 
 ### Eclipse ###
 .apt_generated

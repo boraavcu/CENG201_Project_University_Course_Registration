@@ -1,43 +1,41 @@
+// Bora Avcu - 250444902
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-// Desktop GUI built with Java Swing to manage and test UniversitySystem interactively
+// Java Swing interface for interacting with UniversitySystem visually
 public class UniversityGUI {
     private JFrame frame;
     private UniversitySystem system;
 
-    // Form inputs for the Student tab
+    // Student tab inputs
     private JTextField studentIdField;
     private JTextField nameField;
     private JTextField deptField;
     private JTextField gpaField;
     private JTextField creditsField;
 
-    // Form inputs for the Registration Queue tab
+    // Registration Queue tab inputs
     private JTextField regStudentIdField;
     private JTextField regCourseField;
 
-    // Form inputs for the Drop Stack tab
+    // Drop Stack tab inputs
     private JTextField dropStudentIdField;
     private JTextField dropCourseField;
 
-    // Output panels at the bottom: live system snapshot and operation log
     private JTextArea stateArea;
     private JTextArea logArea;
 
-    // Sets up the main window, tabs, and live display panels
     public UniversityGUI() {
         system = new UniversitySystem();
 
         frame = new JFrame("University Course Registration System - CENG 201");
         frame.setSize(850, 650);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null); // open window centered on screen
+        frame.setLocationRelativeTo(null);
         frame.setLayout(new BorderLayout(10, 10));
 
-        // Separate tab for each core data structure
         JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.addTab("Students (Linked List)", createStudentPanel());
         tabbedPane.addTab("Registration Queue (FIFO)", createRegistrationPanel());
@@ -49,12 +47,11 @@ public class UniversityGUI {
         refreshSystemView();
     }
 
-    // Makes the Swing window visible
     public void showWindow() {
         frame.setVisible(true);
     }
 
-    // Builds the form fields and buttons for StudentList operations
+    // Tab 1: StudentList operations + GPA Merge Sort
     private JPanel createStudentPanel() {
         JPanel mainPanel = new JPanel(new BorderLayout(5, 5));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -86,7 +83,6 @@ public class UniversityGUI {
         JButton sortButton = new JButton("Sort by GPA");
         JButton sampleButton = new JButton("Load Sample Data");
 
-        // Wire each button to its corresponding StudentList operation
         addButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -135,7 +131,7 @@ public class UniversityGUI {
         return mainPanel;
     }
 
-    // Builds the form and buttons for RegistrationQueue (FIFO)
+    // Tab 2: RegistrationQueue (FIFO) controls
     private JPanel createRegistrationPanel() {
         JPanel mainPanel = new JPanel(new BorderLayout(5, 5));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -177,7 +173,7 @@ public class UniversityGUI {
         return mainPanel;
     }
 
-    // Builds the form and buttons for DropStack (LIFO)
+    // Tab 3: DropStack (LIFO) + undoLastDrop controls
     private JPanel createDropPanel() {
         JPanel mainPanel = new JPanel(new BorderLayout(5, 5));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -248,7 +244,6 @@ public class UniversityGUI {
         return mainPanel;
     }
 
-    // Creates the bottom split view showing live data structures and action history
     private JPanel createDisplayPanel() {
         JPanel panel = new JPanel(new GridLayout(2, 1, 8, 8));
         panel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
@@ -272,8 +267,7 @@ public class UniversityGUI {
         return panel;
     }
 
-    // Validates form fields and inserts a new Student into StudentList
-    // (Not: Sayi alanlarina harf girilirse program cokmesin diye try-catch ile yakaliyoruz)
+    // Validates form values and adds a student if the ID is not already taken
     private void handleAddStudent() {
         try {
             int id = Integer.parseInt(studentIdField.getText().trim());
@@ -294,7 +288,6 @@ public class UniversityGUI {
                 showError("Completed credits cannot be negative.");
                 return;
             }
-            // Reject duplicate student IDs
             if (system.getStudentList().findStudent(id) != null) {
                 showError("A student with ID " + id + " already exists.");
                 return;
@@ -304,7 +297,6 @@ public class UniversityGUI {
             system.addStudent(student);
             appendLog("Added student: " + student);
 
-            // Reset input boxes after successful insert
             studentIdField.setText("");
             nameField.setText("");
             deptField.setText("");
@@ -316,7 +308,6 @@ public class UniversityGUI {
         }
     }
 
-    // Looks up a student by ID in StudentList and shows the result in a popup dialog
     private void handleSearchStudent() {
         try {
             int id = Integer.parseInt(studentIdField.getText().trim());
@@ -333,7 +324,6 @@ public class UniversityGUI {
         }
     }
 
-    // Deletes a student by ID from StudentList and refreshes the display
     private void handleRemoveStudent() {
         try {
             int id = Integer.parseInt(studentIdField.getText().trim());
@@ -349,7 +339,6 @@ public class UniversityGUI {
         }
     }
 
-    // Adds a new course request to the back of RegistrationQueue with current timestamp
     private void handleEnqueueRequest() {
         try {
             int id = Integer.parseInt(regStudentIdField.getText().trim());
@@ -371,7 +360,6 @@ public class UniversityGUI {
         }
     }
 
-    // Pushes a new course-drop record onto the top of DropStack
     private void handlePushDrop() {
         try {
             int id = Integer.parseInt(dropStudentIdField.getText().trim());
@@ -393,7 +381,7 @@ public class UniversityGUI {
         }
     }
 
-    // Populates the system with sample students, requests, and a drop record for quick testing
+    // Loads demo students, queue requests, and a drop record for live testing
     private void loadSampleData() {
         addSampleStudentIfMissing(new Student(250444902, "Bora Avcu", "Computer Engineering", 3.45, 64));
         addSampleStudentIfMissing(new Student(250444011, "Sude Keskin", "Software Engineering", 3.82, 68));
@@ -410,31 +398,25 @@ public class UniversityGUI {
         refreshSystemView();
     }
 
-    // Helper so clicking Load Sample Data more than once doesn't create duplicate students
     private void addSampleStudentIfMissing(Student s) {
         if (system.getStudentList().findStudent(s.getStudentId()) == null) {
             system.addStudent(s);
         }
     }
 
-    // Pulls the latest text snapshot from UniversitySystem and updates the top text area
     private void refreshSystemView() {
         stateArea.setText(system.formatSystemState());
         stateArea.setCaretPosition(0);
     }
 
-    // Appends a single status line to the bottom Action Log
     private void appendLog(String message) {
         logArea.append(message + "\n");
     }
 
-    // Displays a popup warning whenever user input is missing or invalid
     private void showError(String message) {
         JOptionPane.showMessageDialog(frame, message, "Input Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    // Launches the Swing UI on the Event Dispatch Thread so the window stays responsive
-    // (Not: Swing arayuzunun donmamasi icin pencereyi Java'nin ozel UI thread'i uzerinde baslatiyoruz)
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
